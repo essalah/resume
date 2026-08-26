@@ -21,7 +21,9 @@ resume/
 └── README.md             # Instructions de compilation (Overleaf / local)
 ```
 
+Une version **anglaise** équivalente est dans `./resume-en/` (même structure).
+
 ## Compilation
 
 - **Overleaf** : compilateur **XeLaTeX** (fichiers prêts à uploader, fonts incluses).
-- **Local** : `xelatex main.tex` ou `tectonic main.tex` dans `resume/`.
+- **Local** : `xelatex main.tex` ou `tectonic main.tex` dans `resume/` (ou `resume-en/` pour la version anglaise).
