@@ -23,6 +23,25 @@ resume/
 
 Une version **anglaise** équivalente est dans `./resume-en/` (même structure).
 
+## Versions ciblées par poste
+
+Chaque dossier est une version du CV adaptée à un rôle précis :
+
+| Dossier                | Rôle ciblé                                   | Langue |
+| ---------------------- | -------------------------------------------- | ------ |
+| `resume/`              | Version de référence                         | FR     |
+| `resume-en/`           | Version de référence                         | EN     |
+| `resume-nedap/`        | Java / Kotlin Developer, Spring Boot, API     | EN     |
+| `resume-adjoe/`        | Senior Android Developer, Kotlin              | EN     |
+| `resume-lead-android/` | **Lead Android Developer** (leadership-first) | EN     |
+| `resume-fullstack-freelance/` | Freelance Fullstack Developer (Java/Spring Boot + React, remote) | EN + FR |
+| `resume-senior-android-engineer/` | Senior Android Applications Engineer (Kotlin, Compose, Koin/Ktor) | EN + FR |
+| `resume-android-base/` | **Base for any Android job** (copy + tailor, see its README) | EN + FR |
+
+`resume-lead-android/` met en avant le leadership d'équipe (recrutement, mentorat,
+ownership du cycle de release, pilotage de la prod) tout en conservant la profondeur
+technique Android. Voir son `README.md` pour les détails.
+
 ## Compilation
 
 - **Overleaf** : compilateur **XeLaTeX** (fichiers prêts à uploader, fonts incluses).
