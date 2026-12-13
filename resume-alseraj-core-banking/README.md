@@ -14,14 +14,14 @@ REST / SOAP; HTML, CSS, JavaScript; Git, CI/CD. Arabic + English. 2–4 years as
 ```
 resume-alseraj-core-banking/
 ├── preamble.tex      # shared layout
-├── main.tex          # EN -> main.pdf    (1 page) — send this one (English/Arabic posting)
-├── main-fr.tex       # FR -> main-fr.pdf (1 page)
+├── Elhachmi_Salah-en.tex          # EN -> Elhachmi_Salah-en.pdf    (1 page) — send this one (English/Arabic posting)
+├── Elhachmi_Salah-fr.tex       # FR -> Elhachmi_Salah-fr.pdf (1 page)
 ├── sections/         # EN (source of truth)
 ├── sections-fr/      # FR translation
 └── fonts/
 ```
 
-Build: `tectonic main.tex && tectonic main-fr.tex`.
+Build: `tectonic Elhachmi_Salah-en.tex && tectonic Elhachmi_Salah-fr.tex`.
 
 ## Positioning choices
 

@@ -9,7 +9,7 @@ Le nouveau CV (version LaTeX, ATS-friendly, 2 pages, en français) est dans `./r
 
 ```
 resume/
-├── main.tex
+├── Elhachmi_Salah-fr.tex
 ├── sections/
 │   ├── summary.tex
 │   ├── skills.tex
@@ -39,6 +39,7 @@ Chaque dossier est une version du CV adaptée à un rôle précis :
 | `resume-android-base/` | **Base for any Android job** (copy + tailor, see its README) | EN + FR |
 | `resume-skiils-lead-android-java/` | Lead Android & Java Developer (skiils, retail checkout mission) | EN + FR |
 | `resume-alseraj-core-banking/` | Software Engineer, Core Banking & Applications (Al-Seraj Islamic Bank) | EN + FR |
+| `resume-fawri-fullstack/` | Full Stack Developer, PayNow payment platform (Fawri Co.) | EN + FR |
 
 `resume-lead-android/` met en avant le leadership d'équipe (recrutement, mentorat,
 ownership du cycle de release, pilotage de la prod) tout en conservant la profondeur
@@ -47,4 +48,5 @@ technique Android. Voir son `README.md` pour les détails.
 ## Compilation
 
 - **Overleaf** : compilateur **XeLaTeX** (fichiers prêts à uploader, fonts incluses).
-- **Local** : `xelatex main.tex` ou `tectonic main.tex` dans `resume/` (ou `resume-en/` pour la version anglaise).
+- **Local** : `tectonic Elhachmi_Salah-en.tex` / `tectonic Elhachmi_Salah-fr.tex` dans chaque dossier (`resume/` n'a que le FR, `resume-en/` et les anciennes versions ciblées n'ont que l'EN).
+- **Nom des PDF** : tous les dossiers produisent `Elhachmi_Salah-en.pdf` et/ou `Elhachmi_Salah-fr.pdf`.

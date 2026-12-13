@@ -6,7 +6,7 @@ CV ATS-friendly (Applicant Tracking Systems), une colonne, police standard, text
 
 ```
 resume/
-├── main.tex              # Configuration du document, en-tête, inclusion des sections
+├── Elhachmi_Salah-fr.tex              # Configuration du document, en-tête, inclusion des sections
 ├── sections/
 │   ├── summary.tex       # Profil
 │   ├── skills.tex        # Compétences
@@ -29,19 +29,19 @@ resume/
 Avec XeLaTeX installé :
 
 ```sh
-xelatex main.tex
+xelatex Elhachmi_Salah-fr.tex
 ```
 
 Avec Tectonic (aucune installation TeX requise) :
 
 ```sh
-tectonic main.tex
+tectonic Elhachmi_Salah-fr.tex
 ```
 
-Le PDF généré : `main.pdf`.
+Le PDF généré : `Elhachmi_Salah-fr.pdf`.
 
 ## Maintenance
-- Chaque section vit dans son fichier `sections/*.tex` ; modifiez le contenu sans toucher à `main.tex`.
-- En-tête et coordonnées (email, téléphone, LinkedIn) : `main.tex`, bloc `Header`.
-- Le gabarit `\job{poste}{dates}{entreprise}{lieu}` dans `main.tex` crée un bloc d'expérience.
-- Pour changer la police : déposez les fichiers OTF dans `fonts/` et adaptez `\setmainfont` dans `main.tex`.
+- Chaque section vit dans son fichier `sections/*.tex` ; modifiez le contenu sans toucher à `Elhachmi_Salah-fr.tex`.
+- En-tête et coordonnées (email, téléphone, LinkedIn) : `Elhachmi_Salah-fr.tex`, bloc `Header`.
+- Le gabarit `\job{poste}{dates}{entreprise}{lieu}` dans `Elhachmi_Salah-fr.tex` crée un bloc d'expérience.
+- Pour changer la police : déposez les fichiers OTF dans `fonts/` et adaptez `\setmainfont` dans `Elhachmi_Salah-fr.tex`.

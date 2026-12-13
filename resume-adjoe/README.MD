@@ -37,7 +37,7 @@ Targeted version of the CV for the adjoe Senior Android Developer role (adjoe Ad
 
 ```
 resume-adjoe/
-├── main.tex              # Document setup + header (title, contacts, relocation line)
+├── Elhachmi_Salah-en.tex              # Document setup + header (title, contacts, relocation line)
 ├── sections/
 │   ├── summary.tex       # Profile
 │   ├── skills.tex        # Skills, ordered by JD priority
@@ -59,13 +59,13 @@ resume-adjoe/
 With XeLaTeX:
 
 ```sh
-xelatex main.tex
+xelatex Elhachmi_Salah-en.tex
 ```
 
 With Tectonic (no TeX installation required):
 
 ```sh
-tectonic main.tex
+tectonic Elhachmi_Salah-en.tex
 ```
 
 Tectonic is not packaged by most distributions. Install the static binary instead:
@@ -77,11 +77,11 @@ tar -xzf tectonic.tar.gz
 install -m 755 tectonic ~/.local/bin/
 ```
 
-Output: `main.pdf` (2 pages).
+Output: `Elhachmi_Salah-en.pdf` (2 pages).
 
 ## Maintenance
-- Each section lives in its own `sections/*.tex`; edit content without touching `main.tex`.
-- Header and contact details: the `Header` block in `main.tex`.
-- The `\job{role}{dates}{company}{location}` helper in `main.tex` renders a job header.
+- Each section lives in its own `sections/*.tex`; edit content without touching `Elhachmi_Salah-en.tex`.
+- Header and contact details: the `Header` block in `Elhachmi_Salah-en.tex`.
+- The `\job{role}{dates}{company}{location}` helper in `Elhachmi_Salah-en.tex` renders a job header.
 - To create another targeted version: copy this directory to `resume-{company}/`, then retitle the
   header, rewrite the profile, reorder skills, and reframe the experience bullets.

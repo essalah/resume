@@ -7,12 +7,12 @@ Content = `resume-senior-android-engineer/` with a neutral headline and summary 
 ## Per-job tailoring (5 minutes)
 
 1. `cp -r resume-android-base resume-<company>`
-2. Headline in `main.tex` / `main-fr.tex`: paste the posting's exact job title.
+2. Headline in `Elhachmi_Salah-en.tex` / `Elhachmi_Salah-fr.tex`: paste the posting's exact job title.
 3. `sections/summary.tex`: rewrite around the job's top 3 asks; keep it under 70 words.
 4. `sections/skills.tex`: make sure the job's keywords appear, only ones you've really used.
 5. Lead/Staff roles: move the leadership bullets (team of 5, hiring, Tech Lead, PO) first.
 6. Add "Open to relocation" / "Remote" to the contact line if the job needs it.
-7. Mirror every change in `sections-fr/`, then `tectonic main.tex && tectonic main-fr.tex`.
+7. Mirror every change in `sections-fr/`, then `tectonic Elhachmi_Salah-en.tex && tectonic Elhachmi_Salah-fr.tex`.
 
 ## ATS rules to keep (freehire)
 

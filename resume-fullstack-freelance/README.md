@@ -11,8 +11,8 @@ Sources are written in **English** first; the French PDF is a translation of the
 ```
 resume-fullstack-freelance/
 ├── preamble.tex        # shared layout, fonts, \job and \contactline macros
-├── main.tex            # EN entry point  -> main.pdf
-├── main-fr.tex         # FR entry point  -> main-fr.pdf  (both 1 page)
+├── Elhachmi_Salah-en.tex            # EN entry point  -> Elhachmi_Salah-en.pdf
+├── Elhachmi_Salah-fr.tex         # FR entry point  -> Elhachmi_Salah-fr.pdf  (both 1 page)
 ├── sections/           # EN content (source of truth)
 ├── sections-fr/        # FR translation (same file names, same structure)
 └── fonts/              # Latin Modern Roman (embedded)
@@ -22,8 +22,8 @@ When editing: change `sections/*.tex` first, then mirror the change in `sections
 
 ## Compilation
 
-- **Overleaf**: compiler **XeLaTeX**; set the main document to `main.tex` or `main-fr.tex`.
-- **Local**: `tectonic main.tex && tectonic main-fr.tex` (or `xelatex`).
+- **Overleaf**: compiler **XeLaTeX**; set the main document to `Elhachmi_Salah-en.tex` or `Elhachmi_Salah-fr.tex`.
+- **Local**: `tectonic Elhachmi_Salah-en.tex && tectonic Elhachmi_Salah-fr.tex` (or `xelatex`).
 
 ## ATS rules applied (freehire.me `internal/candidate/atscheck`)
 

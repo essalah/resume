@@ -24,7 +24,7 @@ This version is pitched at a **Lead** (people + delivery ownership):
 
 ```
 resume-lead-android/
-├── main.tex
+├── Elhachmi_Salah-en.tex
 ├── sections/
 │   ├── summary.tex        # Profile
 │   ├── skills.tex         # Leadership first, then Android / delivery / architecture
@@ -34,17 +34,17 @@ resume-lead-android/
 │   ├── education.tex
 │   └── languages.tex
 ├── fonts/                 # Latin Modern Roman (embedded)
-└── main.pdf               # 2 pages
+└── Elhachmi_Salah-en.pdf               # 2 pages
 ```
 
 ## Compilation
 
 - **Overleaf**: compiler **XeLaTeX**.
-- **Local**: `tectonic main.tex` or `xelatex main.tex`.
+- **Local**: `tectonic Elhachmi_Salah-en.tex` or `xelatex Elhachmi_Salah-en.tex`.
 
 ## Adapting it to a specific JD
 
-1. Rename the headline in `main.tex` to the exact JD title.
+1. Rename the headline in `Elhachmi_Salah-en.tex` to the exact JD title.
 2. Rewrite `sections/summary.tex` around the JD's three core asks.
 3. Reorder `sections/skills.tex` so the JD's top 3 requirements are in the first block.
 4. Add/remove entries in `sections/projects.tex` by relevance.

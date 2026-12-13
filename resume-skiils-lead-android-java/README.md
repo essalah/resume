@@ -13,14 +13,14 @@ backend weight brought forward.
 ```
 resume-skiils-lead-android-java/
 ├── preamble.tex      # shared layout
-├── main.tex          # EN -> main.pdf    (1 page)
-├── main-fr.tex       # FR -> main-fr.pdf (1 page) — send this one, the mission is French-speaking
+├── Elhachmi_Salah-en.tex          # EN -> Elhachmi_Salah-en.pdf    (1 page)
+├── Elhachmi_Salah-fr.tex       # FR -> Elhachmi_Salah-fr.pdf (1 page) — send this one, the mission is French-speaking
 ├── sections/         # EN (source of truth)
 ├── sections-fr/      # FR translation
 └── fonts/
 ```
 
-Build: `tectonic main.tex && tectonic main-fr.tex`.
+Build: `tectonic Elhachmi_Salah-en.tex && tectonic Elhachmi_Salah-fr.tex`.
 
 ## Positioning choices
 

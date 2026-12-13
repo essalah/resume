@@ -6,7 +6,7 @@ English version of the ATS-friendly (Applicant Tracking Systems) CV: one column,
 
 ```
 resume-en/
-├── main.tex              # Document configuration, header, section includes
+├── Elhachmi_Salah-en.tex              # Document configuration, header, section includes
 ├── sections/
 │   ├── summary.tex       # Profile
 │   ├── skills.tex        # Skills
@@ -29,19 +29,19 @@ resume-en/
 With XeLaTeX installed:
 
 ```sh
-xelatex main.tex
+xelatex Elhachmi_Salah-en.tex
 ```
 
 With Tectonic (no TeX installation required):
 
 ```sh
-tectonic main.tex
+tectonic Elhachmi_Salah-en.tex
 ```
 
-The generated PDF: `main.pdf`.
+The generated PDF: `Elhachmi_Salah-en.pdf`.
 
 ## Maintenance
-- Each section lives in its own `sections/*.tex` file; edit the content without touching `main.tex`.
-- Header and contact details (email, phone, LinkedIn): `main.tex`, Header block.
-- The `\job{title}{dates}{company}{location}` template in `main.tex` creates an experience block.
-- To change the font: drop the OTF files in `fonts/` and adapt `\setmainfont` in `main.tex`.
+- Each section lives in its own `sections/*.tex` file; edit the content without touching `Elhachmi_Salah-en.tex`.
+- Header and contact details (email, phone, LinkedIn): `Elhachmi_Salah-en.tex`, Header block.
+- The `\job{title}{dates}{company}{location}` template in `Elhachmi_Salah-en.tex` creates an experience block.
+- To change the font: drop the OTF files in `fonts/` and adapt `\setmainfont` in `Elhachmi_Salah-en.tex`.

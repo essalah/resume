@@ -11,14 +11,14 @@ Built from the Android CVs (`resume-adjoe/`, `resume-lead-android/`) **plus** th
 ```
 resume-senior-android-engineer/
 ├── preamble.tex      # shared layout
-├── main.tex          # EN -> main.pdf    (1 page)
-├── main-fr.tex       # FR -> main-fr.pdf (1 page)
+├── Elhachmi_Salah-en.tex          # EN -> Elhachmi_Salah-en.pdf    (1 page)
+├── Elhachmi_Salah-fr.tex       # FR -> Elhachmi_Salah-fr.pdf (1 page)
 ├── sections/         # EN (source of truth)
 ├── sections-fr/      # FR translation
 └── fonts/
 ```
 
-Build: `tectonic main.tex && tectonic main-fr.tex`.
+Build: `tectonic Elhachmi_Salah-en.tex && tectonic Elhachmi_Salah-fr.tex`.
 
 ## ATS (freehire rules, see ../resume-fullstack-freelance/README.md)
 
