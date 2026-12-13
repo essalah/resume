@@ -1,0 +1,59 @@
+% Shared preamble for main.tex (EN) and main-fr.tex (FR).
+% ATS-friendly: one column, standard font, no icons, selectable text.
+
+% ---------- Encoding & fonts ----------
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainfont{Latin Modern Roman}[
+  Path = fonts/,
+  Extension = .otf,
+  UprightFont = lmroman10-regular,
+  BoldFont = lmroman10-bold,
+  ItalicFont = lmroman10-italic,
+  BoldItalicFont = lmroman10-bolditalic,
+]
+
+% ---------- Page layout ----------
+\usepackage[a4paper,top=0.7cm,bottom=0.6cm,left=1.3cm,right=1.3cm]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------- Section titles ----------
+\usepackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\scshape}
+  {}
+  {0pt}
+  {}
+  [\vspace{-2pt}\rule{\textwidth}{0.6pt}\vspace{0pt}]
+\titlespacing{\section}{0pt}{4pt}{1pt}
+
+% ---------- Lists ----------
+\usepackage{enumitem}
+\setlist[itemize]{nosep,leftmargin=1.1em,itemsep=0pt,topsep=0pt}
+\setlist[enumerate]{nosep,leftmargin=1.6em,itemsep=0pt,topsep=0pt}
+
+% ---------- Hyperlinks ----------
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{colorlinks=true,urlcolor=black!60,linkcolor=black}
+
+% ---------- Helpers ----------
+% Job header: title | dates / company | location
+\newcommand{\job}[4]{%
+  \textbf{#1}\hfill\emph{#2}\par
+  \textbf{#3}\hfill\emph{#4}\par
+  \vspace{1pt}%
+}
+
+% Contact line (shared by both languages; #1 = location text)
+\newcommand{\contactline}[1]{%
+  {\small
+    \href{mailto:essalah.elhechmi@gmail.com}{essalah.elhechmi@gmail.com}
+    \textbullet{} +216 27 441 054
+    \textbullet{} #1
+    \textbullet{} \href{https://www.linkedin.com/in/essalah-elhechmi}{linkedin.com/in/essalah-elhechmi}
+  }%
+}

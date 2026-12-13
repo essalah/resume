@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Préparation entretien skiils</title>
+<meta name="claude:search" content="Outil interactif de préparation d'entretien, en français, pour une mission de Lead développeur Android et Java sur un système d'encaissement retail. On s'entraîne sur des cartes de questions techniques avec réponses, chrono et suivi de progression, on répète son pitch, on prépare ses exemples STAR et on choisit les questions à poser au recruteur. Fond prune sombre avec accents rose, façon cartes de révision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#25182b;--deep:#120a16;--line:#3d2c46;--ink:#fff;--soft:#d8cde0;--dusk:#8f7aa8;--rose:#ff8fa3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{border-top:1px solid var(--line)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:300;line-height:1.05;margin:0 0 14px}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:17px;margin:0 0 8px;font-weight:600}
+p{max-width:70ch;margin:0 0 12px}
+a{color:var(--rose)}
+code{font-size:.92em;color:var(--rose);overflow-wrap:anywhere}
+.muted{color:var(--soft)}
+.small{font-size:14px;color:var(--dusk)}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:4px;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);z-index:5}
+@media(min-width:900px){nav.scroll{position:sticky;top:0}}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;border-radius:10px}
+nav a:hover{color:var(--ink);background:var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--soft)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--dusk)}
+button.pri,button.on{background:var(--rose);border-color:var(--rose);color:var(--bg);font-weight:600}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+input[type=search],textarea{font:inherit;font-size:16px;background:var(--deep);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+label{display:block;font-size:14px;color:var(--soft);margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.row>*{flex:1 1 auto}
+.hero{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}}
+.fit{display:grid;gap:8px}
+.fit div{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.fit b{display:block;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.fit i{display:block;height:100%;background:var(--dusk);border-radius:5px}
+.fit .gap i{background:var(--rose)}
+.fit .gap span:last-child{color:var(--rose);font-weight:600}
+.prog{margin-top:28px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px;display:flex}
+.bar i{display:block;height:100%;background:var(--rose)}
+.bar i+i{background:var(--dusk)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.cats{display:flex;gap:6px;padding-bottom:6px}
+.cats button{flex:none;min-height:40px;font-size:14px;padding:0 12px}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dusk);margin:18px 0 10px}
+.meta .st{color:var(--rose)}
+#c-q{font-size:clamp(24px,2.8vw,34px);font-weight:300;min-height:2.2em}
+.timer{font-family:"Inter Tight",Inter,sans-serif;font-size:44px;font-weight:600;color:var(--rose);margin:8px 0;font-variant-numeric:tabular-nums}
+.answer{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.answer ul{margin:0;padding-left:1.2em}
+.answer li{margin-bottom:6px}
+.mine{background:var(--deep);border-radius:10px;padding:10px 14px;margin-top:12px;max-width:none}
+.mine b{color:var(--rose)}
+details{margin-top:18px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--soft)}
+.idx{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto}
+.idx button{width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:8px 10px;min-height:40px;display:flex;gap:10px;font-size:14px;color:var(--soft)}
+.idx button:hover,.idx button.cur{background:var(--deep);color:var(--ink)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--dusk);margin-top:5px}
+.dot.ok{background:var(--rose);border-color:var(--rose)}
+.dot.rev{background:var(--dusk)}
+.two{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(36px,5vw,56px);font-weight:300;line-height:1}
+.big em{font-style:normal;color:var(--rose)}
+#pitch-text{min-height:300px}
+.stars{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.stars .card p{font-size:15px;margin-bottom:6px}
+.stars .card b{color:var(--rose);font-weight:600}
+.asks{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.asks label{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink);margin:0;padding:8px 0;cursor:pointer;min-height:44px}
+.asks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--rose)}
+#mail-text{min-height:330px}
+.note{font-size:14px;color:var(--dusk);margin-top:8px}
+footer{padding:24px max(5vw,16px);color:var(--dusk);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="scroll" aria-label="Sections">
+  <a href="#entrainement">Entraînement</a>
+  <a href="#pitch">Pitch</a>
+  <a href="#histoires">Exemples STAR</a>
+  <a href="#questions">Questions à poser</a>
+  <a href="#reponse">Réponse au recruteur</a>
+</nav>
+
+<section class="band" id="entrainement">
+  <div class="wrap hero">
+    <div>
+      <h1>Entretien Lead Android &amp; Java</h1>
+      <p class="muted">Mission proposée par skiils : refonte du système d’encaissement d’un grand acteur du retail, en nearshore depuis la Tunisie. Petite équipe à forte criticité, sans Tech Lead : vous portez les choix techniques et continuez à coder.</p>
+      <div class="chips">
+        <span class="chip">Android natif Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Clean Architecture</span><span class="chip">Firebase</span><span class="chip">Java / Spring Boot</span><span class="chip">Microservices</span><span class="chip">Vue.js</span><span class="chip">IA au quotidien</span><span class="chip">Démarrage dès que possible</span>
+      </div>
+      <h3>Votre couverture de la stack demandée</h3>
+      <div class="fit" id="fit"></div>
+      <p class="note">Auto-évaluation tirée de votre CV, à ajuster selon votre ressenti.</p>
+      <div class="prog">
+        <h3 id="prog-txt">Progression</h3>
+        <div class="bar" aria-hidden="true"><i id="bar-ok"></i><i id="bar-rev"></i></div>
+        <p class="note">Rose : maîtrisées. Violet : à revoir.</p>
+      </div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="cats scroll" id="cats" role="group" aria-label="Thèmes"></div>
+      <div class="row">
+        <input type="search" id="q-search" placeholder="Rechercher (ex. idempotence, Room, saga)" aria-label="Rechercher une question">
+        <button id="only-rev" aria-pressed="false">Non maîtrisées</button>
+      </div>
+      <div class="meta"><span id="c-cat"></span><span><span class="st" id="c-st"></span> <span id="c-pos"></span></span></div>
+      <h2 id="c-q"></h2>
+      <div class="timer" id="c-timer" hidden></div>
+      <div class="row">
+        <button class="pri" id="reveal">Afficher la réponse</button>
+        <button id="chrono">Chrono 2 min</button>
+        <button id="rand">Au hasard</button>
+      </div>
+      <div class="answer" id="c-a" hidden></div>
+      <label for="c-note">Mes notes sur cette question</label>
+      <textarea id="c-note" placeholder="Votre formulation, un exemple personnel, un chiffre à citer…"></textarea>
+      <div class="row">
+        <button id="prev" aria-label="Question précédente">Précédente</button>
+        <button id="rate-rev">À revoir</button>
+        <button id="rate-ok">Maîtrisée</button>
+        <button id="next" aria-label="Question suivante">Suivante</button>
+      </div>
+      <details>
+        <summary id="idx-sum">Toutes les questions</summary>
+        <ul class="idx" id="idx"></ul>
+      </details>
+      <p class="note">Flèches gauche et droite pour naviguer. Notes et progression restent dans ce navigateur.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pitch">
+  <div class="wrap two">
+    <div>
+      <h2>Votre pitch en une minute</h2>
+      <p class="muted">C’est la réponse à « Présentez-vous ». Visez 130 à 160 mots : parcours, spécialité paiement, rôle actuel de lead, lien avec la mission. Lisez-le à voix haute avec le chrono, puis reformulez avec vos mots.</p>
+      <div class="big" id="pitch-words"></div>
+      <p class="small" id="pitch-sec"></p>
+      <div class="timer" id="pitch-timer" hidden></div>
+      <div class="row">
+        <button class="pri" id="pitch-go">Chrono 60 s</button>
+        <button id="pitch-reset">Revenir au brouillon</button>
+      </div>
+      <h3 style="margin-top:28px">Les trois idées à faire passer</h3>
+      <p class="muted">Android natif et back Java sur un même profil. Paiement mobile depuis 2016. Habitude de décider techniquement tout en codant.</p>
+    </div>
+    <div>
+      <label for="pitch-text">Votre texte (modifiable, enregistré automatiquement)</label>
+      <textarea id="pitch-text"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="histoires">
+  <div class="wrap">
+    <h2>Vos exemples STAR</h2>
+    <p class="muted">Situation, Tâche, Action, Résultat. Les faits viennent de votre CV ; ajoutez les détails et les chiffres que vous seul connaissez. Un bon exemple sert pour plusieurs questions : leadership, incident, désaccord, qualité.</p>
+    <div class="stars" id="stars"></div>
+  </div>
+</section>
+
+<section class="band" id="questions">
+  <div class="wrap">
+    <h2>Questions à poser</h2>
+    <p class="muted">Cochez celles que vous voulez poser ; trois à cinq bien choisies valent mieux que dix. Les premières sont pour l’appel avec skiils, les autres plutôt pour l’entretien avec le client.</p>
+    <div class="row" style="max-width:560px;margin-bottom:20px">
+      <button class="pri" id="ask-copy">Copier ma sélection</button>
+      <span class="small" id="ask-count" style="align-self:center"></span>
+    </div>
+    <textarea id="ask-out" hidden aria-label="Sélection à copier"></textarea>
+    <div class="asks" id="asks"></div>
+  </div>
+</section>
+
+<section class="band" id="reponse">
+  <div class="wrap two">
+    <div>
+      <h2>Répondre au recruteur</h2>
+      <p class="muted">Il propose un échange de 20 à 30 minutes en début de semaine prochaine. Répondez vite avec deux créneaux précis et le CV en français en pièce jointe.</p>
+      <p class="muted">Créneaux donnés en exemple : à ajuster à votre agenda.</p>
+      <div class="row" style="max-width:420px">
+        <button class="pri" id="mail-copy">Copier le message</button>
+        <button id="mail-reset">Revenir au brouillon</button>
+      </div>
+      <p class="small" id="mail-st"></p>
+    </div>
+    <div>
+      <label for="mail-text">Brouillon (modifiable)</label>
+      <textarea id="mail-text"></textarea>
+    </div>
+  </div>
+</section>
+
+<footer>Préparation personnelle. Les réponses types sont des repères à reformuler avec vos propres exemples, pas à réciter.</footer>
+
+<script>
+{
+const KEY='prep-skiils-v1';
+const S={r:{},n:{},p:null,st:{},ask:{},mail:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const CATS={android:'Android & Kotlin',compose:'Jetpack Compose',archi:'Architecture mobile',firebase:'Firebase',back:'Java & Spring Boot',micro:'Microservices',caisse:'Encaissement & paiement',lead:'Leadership',ia:'IA au quotidien',perso:'Parcours & conditions'};
+
+const FIT=[
+ ['Kotlin, Coroutines, Flow',95,'Fort'],['Jetpack Compose',85,'Solide'],['Clean Architecture',95,'Fort'],['Firebase',85,'Solide'],['Java, Spring Boot',80,'Solide'],['Microservices',70,'À illustrer'],['Paiement mobile',95,'Fort'],['IA au quotidien',75,'Solide'],['Vue.js',8,'À couvrir']
+];
+
+const Q=[
+{id:'a1',c:'android',q:'Quelle différence entre launch et async, et comment fonctionne la concurrence structurée ?',a:'<ul><li><b>launch</b> lance une coroutine sans résultat et retourne un <code>Job</code> ; <b>async</b> retourne un <code>Deferred</code> lu avec <code>await()</code>.</li><li>Concurrence structurée : chaque coroutine vit dans un <code>CoroutineScope</code>. Annuler le parent annule les enfants, et l’échec d’un enfant annule le parent, sauf avec <code>SupervisorJob</code> ou <code>supervisorScope</code>.</li><li>Sur Android, <code>viewModelScope</code> et <code>lifecycleScope</code> évitent les fuites ; les <code>Dispatchers</code> sont injectés pour pouvoir tester.</li><li>L’exception d’un <code>async</code> remonte à l’<code>await()</code> ; un <code>CoroutineExceptionHandler</code> ne sert que pour les coroutines racines lancées avec <code>launch</code>.</li></ul>',x:'solde et historique en temps réel du wallet ProsperUs avec Coroutines et Flow.'},
+{id:'a2',c:'android',q:'Flow, StateFlow, SharedFlow, LiveData : lequel choisir ?',a:'<ul><li><b>Flow</b> : flux froid, exécuté à chaque collecte ; idéal pour Room ou une source réseau.</li><li><b>StateFlow</b> : flux chaud avec une valeur courante, sans doublons consécutifs ; parfait pour l’<code>UiState</code> d’un ViewModel.</li><li><b>SharedFlow</b> : flux chaud configurable (replay, buffer) pour des événements ; on préfère souvent modéliser l’événement dans l’état.</li><li><b>LiveData</b> : lié au cycle de vie mais limité à Android ; StateFlow + <code>collectAsStateWithLifecycle()</code> le remplace en Kotlin moderne.</li><li><code>stateIn(scope, SharingStarted.WhileSubscribed(5_000), initial)</code> pour partager un Flow froid sans le relancer à chaque rotation.</li></ul>'},
+{id:'a3',c:'android',q:'Comment gérez-vous la rotation d’écran et la mort du processus ?',a:'<ul><li>Le <b>ViewModel</b> survit aux changements de configuration, pas à la mort du processus.</li><li>Pour la mort du processus : <code>SavedStateHandle</code> dans le ViewModel, <code>rememberSaveable</code> dans Compose, et les données métier dans Room.</li><li>Test : option « Ne pas conserver les activités » ou arrêt du processus par adb.</li><li>Pour une caisse, un panier en cours est persisté en base, jamais seulement en mémoire.</li></ul>'},
+{id:'a4',c:'android',q:'Quelles sont les causes classiques de fuite mémoire sur Android ?',a:'<ul><li>Une <code>Activity</code> ou une <code>View</code> retenue par un singleton, un callback ou une coroutine qui survit à l’écran.</li><li>Listeners non désenregistrés, <code>Handler</code> avec messages en attente, binding de Fragment non remis à null dans <code>onDestroyView</code>.</li><li>Outils : <b>LeakCanary</b>, Memory Profiler, heap dump.</li><li>Prévention : scopes liés au cycle de vie, <code>applicationContext</code> pour les objets de longue durée, collecte avec <code>repeatOnLifecycle</code>.</li></ul>'},
+{id:'a5',c:'android',q:'WorkManager, service au premier plan ou coroutine : quand utiliser quoi ?',a:'<ul><li><b>Coroutine</b> dans un scope : travail lié à l’écran, annulé quand l’utilisateur le quitte.</li><li><b>WorkManager</b> : travail différable et garanti, même après redémarrage, avec contraintes (réseau, batterie) et retry avec backoff. Idéal pour synchroniser les ventes en attente.</li><li><b>Service au premier plan</b> : travail long visible de l’utilisateur ; son type doit être déclaré depuis Android 14.</li></ul>'},
+{id:'a6',c:'android',q:'Quelles fonctionnalités de Kotlin utilisez-vous le plus, et pourquoi ?',a:'<ul><li><b>sealed class / interface</b> pour les états et résultats, avec un <code>when</code> exhaustif.</li><li><b>data class</b> immuables et <code>copy()</code> pour l’état d’écran.</li><li>Null safety, fonctions d’extension, scope functions avec modération.</li><li><code>inline</code> + <code>reified</code> pour des helpers génériques ; <code>value class</code> pour typer un identifiant ou un montant sans coût.</li><li>Pour l’argent : jamais de <code>Double</code>, des centimes en <code>Long</code> ou du <code>BigDecimal</code>.</li></ul>'},
+
+{id:'c1',c:'compose',q:'Qu’est-ce que la recomposition, et comment éviter qu’elle coûte cher ?',a:'<ul><li>Compose ré-exécute les fonctions dont l’état lu a changé ; des paramètres <b>stables</b> et inchangés permettent de sauter une fonction.</li><li>État immuable (<code>data class</code>, collections immuables, <code>@Immutable</code>), pas d’objets instables recréés à chaque passage.</li><li><code>remember</code> pour les calculs, <code>derivedStateOf</code> quand l’état change plus souvent que l’affichage, <code>key</code> dans les <code>LazyColumn</code>.</li><li>Lire l’état le plus tard possible (lambdas de modifiers), mesurer avec Layout Inspector et les rapports du compilateur Compose.</li></ul>'},
+{id:'c2',c:'compose',q:'Comment structurez-vous l’état et les effets d’un écran Compose ?',a:'<ul><li><b>Flux unidirectionnel</b> : le ViewModel expose un <code>StateFlow&lt;UiState&gt;</code>, l’écran remonte des actions.</li><li><b>State hoisting</b> : composables sans état, faciles à prévisualiser et à tester ; un composable « route » fait le lien avec le ViewModel.</li><li>Effets : <code>LaunchedEffect(key)</code> pour du travail suspendu lié à une clé, <code>DisposableEffect</code> pour s’abonner et libérer, <code>rememberCoroutineScope</code> pour réagir à un clic.</li></ul>'},
+{id:'c3',c:'compose',q:'Comment migrer une application XML vers Jetpack Compose ?',a:'<ul><li>Migration progressive, écran par écran : <code>ComposeView</code> dans les écrans XML, <code>AndroidView</code> pour réutiliser une vue existante dans Compose.</li><li>D’abord un design system partagé : thème, couleurs, typographie, composants de base.</li><li>Nouveaux écrans directement en Compose, anciens migrés quand on y touche.</li><li>Conventions et revues de code pour faire monter l’équipe.</li></ul>',x:'vous avez mené la R&amp;D Compose, KMM et Flutter chez ProsperUs, puis introduit Compose et ses patterns dans l’équipe.'},
+{id:'c4',c:'compose',q:'Comment testez-vous une interface Compose ?',a:'<ul><li><code>createComposeRule()</code>, recherche par texte, <code>contentDescription</code> ou <code>testTag</code>, puis actions et assertions.</li><li>Composables sans état testés avec un état fourni, sans ViewModel.</li><li>ViewModel testé à part avec <code>runTest</code> et Turbine pour les Flows.</li><li>Tests de captures d’écran (Paparazzi, Roborazzi) contre les régressions visuelles.</li></ul>'},
+
+{id:'r1',c:'archi',q:'Expliquez la Clean Architecture sur Android. Quand est-ce trop ?',a:'<ul><li>Couches <b>présentation</b> (UI, ViewModel), <b>domaine</b> (use cases, modèles métier en Kotlin pur) et <b>données</b> (repositories, sources réseau et locales).</li><li>Règle de dépendance : tout pointe vers le domaine, qui ne connaît ni Android, ni Retrofit, ni Room.</li><li>Gains : testabilité, sources interchangeables, logique métier isolée (calcul du ticket, remises, TVA).</li><li>Trop quand chaque use case ne fait qu’appeler un repository. Une caisse a une vraie logique métier, donc le domaine se justifie.</li></ul>',x:'architecture Kotlin, Clean Architecture et MVVM définie chez Tamwheel.'},
+{id:'r2',c:'archi',q:'MVVM ou MVI ?',a:'<ul><li><b>MVVM</b> : ViewModel exposant un état observable, simple et standard avec Jetpack.</li><li><b>MVI</b> : un état immuable unique, des intentions, un réducteur ; prévisible et facile à déboguer.</li><li>Avec Compose, un MVVM à <code>UiState</code> unique et actions prend le meilleur des deux.</li><li>Pour une caisse, un état prévisible (panier, paiement en cours) est un vrai argument.</li></ul>'},
+{id:'r3',c:'archi',q:'Pourquoi et comment modulariser une application Android ?',a:'<ul><li>Modules <code>:feature:*</code>, <code>:core:*</code> (réseau, base, design system, domaine) et <code>:app</code> qui assemble.</li><li>Gains : builds incrémentaux plus rapides, frontières claires, travail en parallèle, visibilité <code>internal</code>.</li><li>Les features ne dépendent pas entre elles ; la navigation passe par des routes ou des interfaces.</li><li>Convention plugins Gradle et version catalog contre la duplication de configuration.</li></ul>',x:'Gradle multi-modules chez Tamwheel.'},
+{id:'r4',c:'archi',q:'Hilt ou Koin ?',a:'<ul><li><b>Hilt</b> : génération de code, erreurs détectées à la compilation, intégration Jetpack (ViewModel, WorkManager) ; recommandé par Google.</li><li><b>Koin</b> : DSL Kotlin simple sans génération de code, compatible Kotlin Multiplatform ; erreurs vues à l’exécution, à couvrir par un test de vérification du graphe.</li><li>Hilt pour une grosse application Android, Koin si l’on vise du multiplateforme.</li></ul>',x:'Hilt et Koin chez Tamwheel, Koin et Ktor dans la R&amp;D KMM chez ProsperUs.'},
+{id:'r5',c:'archi',q:'Comment concevez-vous une application « offline-first » ?',a:'<ul><li>La base locale (<b>Room</b>) est la source de vérité : l’UI observe Room, le réseau ne fait que la mettre à jour.</li><li>Les écritures hors ligne vont dans une file persistée (table outbox), synchronisée par <b>WorkManager</b> avec retry et backoff.</li><li>Chaque opération porte un identifiant unique créé sur l’appareil pour que le serveur ne la traite qu’une fois.</li><li>Stratégie de conflit décidée à l’avance, et données de référence (catalogue, prix) synchronisées par delta et par version.</li></ul>'},
+
+{id:'f1',c:'firebase',q:'Quels services Firebase utilisez-vous, et pour quoi ?',a:'<ul><li><b>Crashlytics</b> : crashs et ANR, avec des clés personnalisées (magasin, version, étape du paiement) pour reproduire.</li><li><b>Cloud Messaging</b> : notifications, et messages data pour déclencher une synchronisation.</li><li><b>Remote Config</b> : feature flags et activation progressive, magasin par magasin.</li><li><b>Analytics</b> et <b>Performance Monitoring</b> : parcours, démarrage, temps des requêtes.</li><li><b>App Distribution</b> pour les versions de test.</li></ul>',x:'Crashlytics chez Tamwheel, backend Spring Boot des jetons FCM chez ConceptLab, 97,8 % de sessions sans crash sur l’application d’horaires de prière.'},
+{id:'f2',c:'firebase',q:'Comment livrer une nouvelle version sans risque sur un parc de caisses ?',a:'<ul><li>Déploiement progressif : un magasin pilote, puis une part croissante du parc via le MDM ou le store.</li><li>Feature flags pour activer ou couper une fonctionnalité sans republier.</li><li>Surveillance de Crashlytics et d’indicateurs métier (paiements en échec) avec un seuil d’arrêt.</li><li>API rétrocompatibles côté back, pour que les anciennes versions continuent de fonctionner pendant le déploiement.</li></ul>'},
+
+{id:'b1',c:'back',q:'Que vous apporte Spring Boot, concrètement ?',a:'<ul><li>Auto-configuration selon les dépendances (starters), serveur embarqué, configuration externalisée (profils, variables d’environnement).</li><li>Actuator pour la santé, les métriques et la supervision.</li><li>Injection par constructeur, configuration typée avec <code>@ConfigurationProperties</code>.</li></ul>',x:'services Spring Boot chez Tamwheel et ProsperUs, backend de notifications chez ConceptLab.'},
+{id:'b2',c:'back',q:'Quels pièges connaissez-vous avec @Transactional ?',a:'<ul><li>Appel d’une méthode de la même classe : le proxy n’est pas traversé, pas de transaction.</li><li>Rollback par défaut seulement sur les exceptions non vérifiées ; sinon <code>rollbackFor</code>.</li><li>Ne s’applique qu’aux méthodes publiques appelées à travers un bean Spring.</li><li>Choisir la propagation (<code>REQUIRED</code>, <code>REQUIRES_NEW</code>) et éviter les transactions longues, surtout avec un appel réseau dedans.</li></ul>'},
+{id:'b3',c:'back',q:'Qu’est-ce que le problème N+1 avec JPA, et comment le corriger ?',a:'<ul><li>Une requête charge N entités, puis une requête par entité charge une relation paresseuse.</li><li>Détection : logs SQL, statistiques Hibernate, tests sur le nombre de requêtes.</li><li>Corrections : <code>JOIN FETCH</code>, <code>@EntityGraph</code>, projections DTO, <code>@BatchSize</code>.</li><li>Relations en <code>LAZY</code> par défaut, et pas d’entités exposées directement dans l’API.</li></ul>'},
+{id:'b4',c:'back',q:'Comment concevez-vous une bonne API REST ?',a:'<ul><li>Ressources au pluriel, bons verbes et codes HTTP, format d’erreur commun (Problem Details, RFC 9457).</li><li>Idempotence : <code>GET</code>, <code>PUT</code> et <code>DELETE</code> le sont ; pour un <code>POST</code> de paiement, clé d’idempotence fournie par le client.</li><li>Pagination, filtres, versionnement, contrat OpenAPI partagé avec le mobile.</li><li>Évolutions rétrocompatibles : on ajoute des champs, on n’en retire pas tant qu’une version d’app les utilise.</li></ul>',x:'contrats d’API REST entre mobile et back définis chez Tamwheel et ProsperUs.'},
+{id:'b5',c:'back',q:'Comment sécurisez-vous une API Spring Boot ?',a:'<ul><li>Spring Security en <b>resource server</b> OAuth2 / OpenID Connect, JWT signés de courte durée, refresh token côté client.</li><li>Autorisations par rôle et par périmètre : un caissier ne voit que son magasin.</li><li>Validation des entrées (<code>@Valid</code>), HTTPS partout, secrets hors du code, limitation de débit.</li><li>Pour une caisse, authentifier aussi l’appareil, pas seulement l’utilisateur.</li></ul>'},
+{id:'b6',c:'back',q:'Comment testez-vous un service Spring Boot ?',a:'<ul><li>JUnit 5 et Mockito sur la logique métier.</li><li>Tests de tranche : <code>@WebMvcTest</code> pour les contrôleurs, <code>@DataJpaTest</code> pour les repositories.</li><li><b>Testcontainers</b> pour une vraie base PostgreSQL ou un vrai broker en intégration.</li><li>Tests de contrat (Spring Cloud Contract, Pact) entre le back et l’application mobile.</li></ul>'},
+
+{id:'m1',c:'micro',q:'Quand découper en microservices, et comment les faire communiquer ?',a:'<ul><li>Découper par domaine métier (catalogue, prix, ventes, paiement, fidélité), pas par couche technique.</li><li>Une base de données par service, aucune table partagée.</li><li>Synchrone (REST) quand une réponse immédiate est nécessaire ; asynchrone (Kafka, RabbitMQ) pour diffuser des événements comme « vente terminée ».</li><li>Un monolithe modulaire peut suffire au départ : le découpage coûte en déploiement, supervision et cohérence.</li></ul>'},
+{id:'m2',c:'micro',q:'Comment garder des données cohérentes sans transaction distribuée ?',a:'<ul><li><b>Saga</b> : suite de transactions locales avec actions de compensation (libérer le stock réservé si le paiement échoue), en chorégraphie ou en orchestration.</li><li><b>Transactional outbox</b> : l’événement est écrit dans la même transaction que la donnée, puis publié, sans perte ni doublon.</li><li>Consommateurs idempotents : traiter deux fois le même message ne change rien.</li></ul>'},
+{id:'m3',c:'micro',q:'Comment rendez-vous un microservice résilient ?',a:'<ul><li>Timeout sur chaque appel ; retries avec backoff exponentiel et jitter, uniquement sur des opérations idempotentes.</li><li>Circuit breaker et bulkhead (Resilience4j) pour qu’une dépendance lente ne fasse pas tomber le reste.</li><li>Mode dégradé : la caisse continue de vendre si le service de fidélité ne répond pas.</li><li>Sondes de santé (readiness, liveness) si le service tourne sur Kubernetes.</li></ul>'},
+{id:'m4',c:'micro',q:'Comment suivez-vous une transaction à travers plusieurs services ?',a:'<ul><li>Identifiant de corrélation créé dès l’appareil et propagé dans les en-têtes et les messages.</li><li>Logs structurés centralisés, traces distribuées avec OpenTelemetry, métriques avec Micrometer.</li><li>Alertes sur des indicateurs métier : taux de paiements refusés, file de synchronisation qui grossit.</li></ul>'},
+
+{id:'p1',c:'caisse',q:'Comment garantissez-vous qu’un client n’est jamais débité deux fois ?',a:'<ul><li>Une <b>clé d’idempotence</b> unique par tentative de paiement, créée sur la caisse et enregistrée avant l’envoi.</li><li>Le serveur stocke la clé avec le résultat : une requête rejouée renvoie le même résultat sans repayer.</li><li>Machine à états explicite (initié, autorisé, capturé, annulé, en échec) ; si une réponse se perd, on interroge le statut avant de relancer.</li><li>Rapprochement de fin de journée entre les ventes et les remises du prestataire de paiement.</li></ul>',x:'protocoles de transaction sécurisés de DigiCash et protocole de transfert instantané de tPay by Tayara.'},
+{id:'p2',c:'caisse',q:'La caisse perd le réseau en plein rush. Que se passe-t-il ?',a:'<ul><li>La vente continue : catalogue, prix et promotions sont en local, le ticket est enregistré dans Room.</li><li>Les ventes sont mises en file et synchronisées au retour du réseau, avec des identifiants uniques contre les doublons.</li><li>La carte passe par le TPE, qui applique ses propres règles hors ligne ; les moyens de paiement qui exigent le réseau sont clairement désactivés.</li><li>L’écran affiche l’état de la connexion et le nombre de ventes en attente ; une alerte remonte si la file ne se vide pas.</li></ul>'},
+{id:'p3',c:'caisse',q:'Comment intégrez-vous les terminaux de paiement et les périphériques ?',a:'<ul><li>La caisse ne voit jamais les données de carte : le TPE ou une solution certifiée s’en charge, ce qui réduit fortement le périmètre <b>PCI DSS</b>.</li><li>Dialogue caisse-TPE par le SDK du fabricant ou un protocole standard (en France, souvent le protocole Concert) : on envoie le montant, on reçoit le résultat.</li><li>Une interface d’abstraction (<code>PaymentTerminal</code>) pour changer de modèle et simuler le terminal en test.</li><li>Même approche pour l’imprimante de tickets, la douchette et le tiroir-caisse.</li><li>Le paiement sans contact sur téléphone Android (SoftPOS) via un prestataire certifié est une option en hausse.</li></ul>'},
+{id:'p4',c:'caisse',q:'Quelles obligations légales pour un logiciel de caisse en France ?',a:'<ul><li>Depuis 2018, la loi anti-fraude à la TVA impose aux logiciels de caisse quatre conditions : <b>inaltérabilité, sécurisation, conservation et archivage</b> des données d’encaissement.</li><li>La conformité se prouve par une certification (NF525 ou LNE) ; les règles ont évolué récemment, à confirmer avec le client.</li><li>Conséquences techniques : aucun ticket supprimé ni modifié (annulation par opération inverse), données chaînées et signées, clôtures périodiques, archives exportables.</li><li>Montrez que vous connaissez le sujet sans prétendre avoir mené une certification.</li></ul>'},
+{id:'p5',c:'caisse',q:'Comment gérez-vous un parc d’appareils Android dédiés en magasin ?',a:'<ul><li>Appareils en mode <b>dédié</b> (Android Enterprise) gérés par un MDM : application verrouillée en mode kiosque, mises à jour poussées, configuration à distance.</li><li>Matériel souvent spécifique (terminaux de caisse tout-en-un) : tester sur les vrais appareils et versions Android du parc.</li><li>Déploiement progressif et retour possible à la version précédente.</li><li>Logs et diagnostic à distance : personne en magasin ne lira un logcat.</li></ul>'},
+{id:'p6',c:'caisse',q:'Comment sécurisez-vous une application de paiement ?',a:'<ul><li>Clés dans l’<b>Android Keystore</b>, adossé au matériel quand c’est possible ; données sensibles chiffrées au repos.</li><li>TLS partout, certificate pinning avec un plan de rotation, signature des requêtes sensibles.</li><li>R8 et obfuscation, détection d’appareil compromis et Play Integrity selon le niveau de risque.</li><li>Aucune donnée sensible dans les logs ni dans Crashlytics.</li></ul>',x:'signature numérique et cryptographie du wallet ProsperUs, cryptographie JNI/NDK de DigiCash, règles ProGuard/R8.'},
+
+{id:'l1',c:'lead',q:'Sans Tech Lead dans l’équipe, comment prenez-vous une décision technique structurante ?',a:'<ul><li>Poser le problème et les critères : criticité, délai, compétences de l’équipe, coût d’un retour en arrière.</li><li>Comparer deux ou trois options, avec un prototype rapide si le risque est élevé.</li><li>Écrire la décision dans un <b>ADR</b> court (contexte, options, choix, conséquences) et la partager avec l’équipe et le client.</li><li>Décider, puis accepter de revoir le choix si un fait nouveau apparaît.</li></ul>',x:'la R&amp;D Compose, KMM et Flutter qui a mené à l’adoption de Jetpack Compose chez ProsperUs.'},
+{id:'l2',c:'lead',q:'Comment restez-vous lead tout en continuant à coder ?',a:'<ul><li>Prendre les sujets à risque technique (architecture, intégration du paiement) plutôt que le chemin critique de chaque tâche.</li><li>Réserver du temps chaque jour aux revues de code et au déblocage de l’équipe.</li><li>Déléguer dans un cadre clair : conventions, exemples de référence, définition du « terminé ».</li><li>Automatiser (CI, lint, tests) pour que les revues portent sur le fond.</li></ul>',x:'tech lead d’une équipe de 5 chez Tamwheel, avec du code livré à chaque sprint.'},
+{id:'l3',c:'lead',q:'Comment arbitrez-vous entre dette technique et délais ?',a:'<ul><li>Rendre la dette visible dans le backlog avec son impact concret : bugs, temps de livraison, risque.</li><li>La traiter au fil de l’eau (une part de chaque sprint) plutôt qu’en grand chantier.</li><li>Ne rien céder sur l’argent et la sécurité : exactitude des montants, tests du paiement.</li><li>Expliquer le compromis au PO en risque et en coût, pas en préférence technique.</li></ul>'},
+{id:'l4',c:'lead',q:'Comment installez-vous une culture de qualité dans une petite équipe ?',a:'<ul><li>Conventions écrites et appliquées par l’outillage (ktlint, detekt, Checkstyle) ; CI qui bloque le merge si un test échoue.</li><li>Revues de code systématiques et bienveillantes, centrées sur la lisibilité et les risques.</li><li>Tests là où ça compte : calcul du ticket, paiement, synchronisation.</li><li>Onboarding documenté et pair programming pour les nouveaux.</li></ul>',x:'revues de code, tests automatisés, GitLab CI/CD et Crashlytics chez Tamwheel ; tests JUnit et Mockito introduits chez Digitus.'},
+{id:'l5',c:'lead',q:'Comment travaillez-vous en nearshore avec un client en France ?',a:'<ul><li>Même heure qu’en France l’hiver, une heure de décalage l’été : les rituels se calent facilement.</li><li>Écrit clair (tickets, ADR, comptes rendus), démos régulières, risques signalés dès qu’ils apparaissent.</li><li>Un interlocuteur produit côté client et un accès direct aux experts métier (magasins, finance).</li><li>Un déplacement sur site au démarrage et pendant le pilote en magasin aide beaucoup.</li></ul>'},
+{id:'l6',c:'lead',q:'Racontez un désaccord technique avec un PO ou un client.',a:'<ul><li>Répondez en STAR : contexte, enjeu, ce que vous avez proposé, résultat.</li><li>Montrez que vous avez compris le besoin métier derrière la demande, proposé une alternative chiffrée et respecté la décision finale.</li><li>Préparez l’exemple dans la section « Exemples STAR ».</li></ul>',x:'votre double rôle de Product Owner et de tech lead chez Tamwheel.'},
+
+{id:'i1',c:'ia',q:'Comment utilisez-vous l’IA dans votre développement au quotidien ?',a:'<ul><li>Assistants de code (Claude Code, GitHub Copilot) pour le code répétitif, les tests unitaires, la documentation et l’exploration d’un code inconnu.</li><li>Une revue critique demandée à l’IA avant la revue humaine.</li><li>Garde-fous : code généré toujours relu et testé, ni secrets ni données client dans les prompts, respect des outils autorisés par le client.</li><li>En tant que lead : partager les bonnes pratiques et le contexte du projet pour que toute l’équipe en profite.</li></ul>'},
+{id:'i2',c:'ia',q:'Quelles limites voyez-vous à l’IA sur un projet critique comme une caisse ?',a:'<ul><li>Du code plausible mais faux, surtout sur les cas limites : arrondis, concurrence, reprise après erreur.</li><li>Un risque de confidentialité si le code part vers un service non approuvé.</li><li>La réponse : tests automatisés solides, revue humaine obligatoire, une IA qui accélère sans décider.</li></ul>'},
+
+{id:'h1',c:'perso',q:'Présentez-vous.',a:'<p>Travaillez votre version dans la section « Pitch » : parcours, spécialité paiement, rôle actuel de lead, lien avec la mission. Terminez sur ce qui vous attire dans leur projet.</p>'},
+{id:'h2',c:'perso',q:'Pourquoi cette mission vous intéresse-t-elle ?',a:'<ul><li>Elle réunit vos deux axes : <b>Android natif</b> et <b>back Java / Spring Boot</b>.</li><li>Un sujet critique de paiement et d’encaissement, votre domaine depuis DigiCash.</li><li>Un rôle où l’on porte les choix techniques tout en codant, ce que vous faites déjà chez Tamwheel.</li><li>Un grand compte du retail : volume, exigence de fiabilité, impact visible en magasin.</li></ul>'},
+{id:'h3',c:'perso',q:'Vous n’avez pas fait de Vue.js. Comment comptez-vous gérer cela ?',a:'<ul><li>Soyez direct : votre web est en <b>React / TypeScript</b>, pas en Vue.js.</li><li>Les concepts se transposent : composants, réactivité, état, routage ; la Composition API de Vue ressemble beaucoup aux hooks React.</li><li>Le cœur du rôle est le mobile et le back ; vous serez vite autonome pour relire et faire évoluer la partie Vue.</li><li>Proposez un plan concret : une à deux semaines de montée en compétence sur le code existant.</li></ul>'},
+{id:'h4',c:'perso',q:'Quel est l’incident de production le plus critique que vous avez géré ?',a:'<ul><li>Préparez un cas réel : symptôme, impact (utilisateurs, argent), diagnostic (Crashlytics, logs), correctif, hotfix, puis ce que vous avez changé pour que cela ne se reproduise pas.</li><li>Insistez sur la communication pendant l’incident et sur un post-mortem sans recherche de coupable.</li></ul>'},
+{id:'h5',c:'perso',q:'Quelle est votre disponibilité, et quelles sont vos conditions ?',a:'<ul><li>Le démarrage est « dès que possible » : ayez une date précise en tête, préavis compris.</li><li>Fixez avant l’appel votre TJM ou salaire cible, votre fourchette, et les contrats acceptés (freelance, portage, salariat).</li><li>Si l’on vous demande un chiffre d’abord, donnez une fourchette et demandez le budget de la mission.</li></ul>'}
+];
+
+const STARS=[
+ {k:'compose',t:'Choisir et introduire Jetpack Compose',s:'Application wallet ProsperUs, choix de la technologie UI pour la suite.',ta:'Évaluer les options pour l’équipe Android.',a:'R&D sur Compose, KMM et Flutter, choix de Compose, définition des patterns, accompagnement de l’équipe.',r:'À compléter : écrans migrés, effet sur la vitesse de développement, retours de l’équipe.',use:'Décision technique, leadership'},
+ {k:'tamwheel',t:'Tech lead d’une équipe de 5 chez Tamwheel',s:'Plateforme B2B SaaS de financement, équipe Android, back et front.',ta:'Tenir qualité et délais en étant à la fois tech lead et Product Owner.',a:'Architecture Kotlin multi-modules MVVM, contrats d’API, services Spring Boot, revues de code, GitLab CI/CD, Crashlytics, recrutement.',r:'À compléter : livraisons, stabilité, montée en compétence des recrues.',use:'Lead qui code, culture qualité'},
+ {k:'digicash',t:'Sécuriser le portefeuille DigiCash',s:'Application de paiement mobile chez Digitus.',ta:'Garantir des transactions financières sûres.',a:'Protocoles de transaction sécurisés, cryptographie JNI/NDK, refonte du code existant, tests JUnit et Mockito.',r:'À compléter : mise en production, incidents évités, couverture de tests.',use:'Paiement, sécurité, qualité'},
+ {k:'priere',t:'Une application fiable sur des milliers d’appareils',s:'Application d’horaires de prière chez ConceptLab.',ta:'Assurer la fiabilité sur une grande variété d’appareils.',a:'Optimisation des performances, suivi Crashlytics, backend Spring Boot des notifications FCM.',r:'9k+ utilisateurs, 4,6/5 sur Google Play, 97,8 % de sessions sans crash.',use:'Qualité, Firebase, résultat chiffré'},
+ {k:'tpay',t:'Livrer l’application tPay by Tayara',s:'Application de paiement chez ProsperUs.',ta:'Permettre des transferts d’argent instantanés fiables.',a:'Protocole de transfert instantané, intégration d’API REST tierces.',r:'À compléter : délai de livraison, volumes, difficultés résolues.',use:'Paiement, intégrations'}
+];
+
+const ASKS=[
+ {g:'Pour l’appel avec skiils',i:['Qui est le client final, ou au moins sa taille : nombre de magasins et de caisses ?','Quel type de contrat est proposé (freelance, portage, salariat), et quel est le budget de la mission ?','Quelle est la durée prévue, et quelles sont les perspectives de prolongation ?','Quelles sont les prochaines étapes : entretien avec le client, test technique ?','Pourquoi l’équipe n’a-t-elle pas de Tech Lead aujourd’hui ?','Où travaillera l’équipe en Tunisie, et faut-il prévoir des déplacements en France ?']},
+ {g:'Sur le projet d’encaissement',i:['S’agit-il d’une refonte complète ou d’une migration progressive ? Sur quoi tourne la caisse actuelle ?','Quel est le calendrier : pilote en magasin, puis généralisation ?','Sur quel matériel tournera l’application : terminaux Android dédiés, TPE, imprimantes ?','Quel fonctionnement hors ligne est attendu en magasin ?','Qui porte la conformité : certification NF525, PCI DSS ?','Avec quels systèmes la caisse s’intègre-t-elle : ERP, stock, fidélité, prestataire de paiement ?']},
+ {g:'Sur l’équipe et l’organisation',i:['Combien de personnes compte l’équipe, avec quels profils, et où sont-elles ?','Jusqu’où va mon périmètre de décision technique, et qui valide côté client ?','Qui est le Product Owner, et a-t-on accès aux équipes magasin ?','Quels rituels et quels outils utilisez-vous au quotidien ?']},
+ {g:'Sur la technique',i:['Le back est-il déjà en microservices, et sur quel cloud ?','Quel rôle joue Firebase : Crashlytics, Remote Config, autre chose ?','Comment sont gérés les environnements, la CI/CD et le déploiement sur le parc ?','Quels outils d’IA sont autorisés, et quelle est la politique sur le code du client ?','Que couvre la partie Vue.js, et qui la développe ?']},
+ {g:'Pour conclure',i:['À quoi ressemblerait une mission réussie dans six mois ?','Y a-t-il un point de mon profil qui vous fait hésiter ?']}
+];
+
+const PITCH='Bonjour, je suis Salah Elhachmi, développeur Android depuis plus de 14 ans, basé à Tunis.\n\nJ’ai commencé chez MDsoft sur des applications pour Tunisie Telecom, Ooredoo et l’OMS, puis je me suis spécialisé dans le paiement mobile : le portefeuille DigiCash chez Digitus, puis le wallet ProsperUs et l’application tPay by Tayara, avec des paiements QR, des transferts P2P et de la cryptographie.\n\nDepuis 2020 je suis Tech Lead, et depuis 2023 je pilote une équipe de cinq ingénieurs sur Tamwheel, une plateforme SaaS de financement. Je définis l’architecture Android en Kotlin, Clean Architecture et MVVM, je conçois les API REST et les services Spring Boot, et je continue à coder à chaque sprint, avec l’IA comme outil au quotidien.\n\nVotre mission m’intéresse parce qu’elle réunit exactement mes deux axes, le mobile Android et le back Java, sur un sujet de paiement critique, avec un rôle où je porte les choix techniques.';
+
+const MAIL='Objet : Re: Mission de Lead développeur Android & Java en nearshore – grand acteur du retail\n\nBonjour Samuel,\n\nMerci pour votre message. La mission m’intéresse : elle réunit l’Android natif et le back Java / Spring Boot sur un sujet de paiement, ce qui correspond à mon parcours.\n\nJe suis disponible pour un échange téléphonique aux créneaux suivants (heure de Paris) :\n– lundi 14 décembre, entre 10 h et 12 h\n– mardi 15 décembre, entre 14 h et 17 h\n\nVous trouverez mon CV en pièce jointe.\n\nBien à vous,\nSalah Elhachmi\n+216 27 441 054';
+
+let cat='all',onlyRev=false,term='',list=[],idx=0,tick=null,ptick=null;
+
+function copyText(txt,fallback,status){
+  const fail=()=>{if(fallback){fallback.hidden=false;fallback.value=txt;fallback.focus();fallback.select()}status.textContent='Copie refusée : le texte est sélectionné, copiez-le à la main.'};
+  try{navigator.clipboard.writeText(txt).then(()=>{status.textContent='Copié.'},fail)}catch(e){fail()}
+}
+
+function renderFit(){
+  $('fit').innerHTML=FIT.map(([t,v,l])=>`<div class="${v<30?'gap':''}"><span>${t}</span><b><i style="width:${v}%"></i></b><span>${l}</span></div>`).join('');
+}
+
+function renderCats(){
+  const counts={};Q.forEach(q=>counts[q.c]=(counts[q.c]||0)+1);
+  $('cats').innerHTML=[['all','Tout ('+Q.length+')'],...Object.entries(CATS).map(([k,v])=>[k,v+' ('+counts[k]+')'])].map(([k,v])=>`<button data-c="${k}" class="${k===cat?'on':''}" aria-pressed="${k===cat}">${v.replace('&','&amp;')}</button>`).join('');
+}
+
+function filter(){
+  list=Q.filter(q=>(cat==='all'||q.c===cat)&&(!onlyRev||S.r[q.id]!=='ok')&&(!term||(q.q+' '+q.a+' '+(q.x||'')).toLowerCase().includes(term)));
+  if(idx>=list.length)idx=0;
+}
+
+function progress(){
+  const ok=Q.filter(q=>S.r[q.id]==='ok').length,rev=Q.filter(q=>S.r[q.id]==='rev').length;
+  $('prog-txt').textContent=`${ok} maîtrisées sur ${Q.length} · ${rev} à revoir`;
+  $('bar-ok').style.width=(ok/Q.length*100)+'%';$('bar-rev').style.width=(rev/Q.length*100)+'%';
+}
+
+function renderIdx(){
+  $('idx-sum').textContent=`Liste des questions affichées (${list.length})`;
+  $('idx').innerHTML=list.map((q,i)=>`<li><button data-i="${i}" class="${i===idx?'cur':''}"><span class="dot ${S.r[q.id]||''}"></span><span>${q.q}</span></button></li>`).join('');
+}
+
+function stopTimer(){clearInterval(tick);tick=null;$('c-timer').hidden=true;$('chrono').classList.remove('on')}
+
+function show(){
+  stopTimer();
+  const q=list[idx];
+  const has=!!q;
+  ['reveal','chrono','rate-rev','rate-ok','c-note'].forEach(id=>$(id).disabled=!has);
+  if(!has){$('c-q').textContent='Aucune question ne correspond à ces filtres.';$('c-cat').textContent='';$('c-pos').textContent='';$('c-st').textContent='';$('c-a').hidden=true;$('c-note').value='';renderIdx();return}
+  $('c-cat').textContent=CATS[q.c];
+  $('c-pos').textContent=(idx+1)+' / '+list.length;
+  $('c-st').textContent=S.r[q.id]==='ok'?'Maîtrisée ·':S.r[q.id]==='rev'?'À revoir ·':'';
+  $('c-q').textContent=q.q;
+  $('c-a').innerHTML=q.a+(q.x?`<p class="mine"><b>À citer :</b> ${q.x}</p>`:'');
+  $('c-a').hidden=true;$('reveal').hidden=false;
+  $('c-note').value=S.n[q.id]||'';
+  renderIdx();
+}
+
+function go(d){if(!list.length)return;idx=(idx+d+list.length)%list.length;show()}
+
+function rate(v){const q=list[idx];if(!q)return;S.r[q.id]=v;save();progress();const before=list.length;filter();if(list.length<before){if(idx>=list.length)idx=0;show()}else go(1)}
+
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+function chrono(){
+  if(tick){stopTimer();return}
+  let left=120;$('c-a').hidden=true;$('reveal').hidden=false;
+  $('c-timer').hidden=false;$('c-timer').textContent=fmt(left);$('chrono').classList.add('on');
+  tick=setInterval(()=>{left--;$('c-timer').textContent=fmt(left);if(left<=0){stopTimer();$('c-timer').hidden=false;$('c-timer').textContent='Temps écoulé';$('c-a').hidden=false;$('reveal').hidden=true}},1000);
+}
+
+function pitchStats(){
+  const w=($('pitch-text').value.trim().match(/\S+/g)||[]).length,sec=Math.round(w/140*60);
+  $('pitch-words').innerHTML=`${w} <em>mots</em>`;
+  $('pitch-sec').textContent=`Environ ${sec} secondes à l’oral, à 140 mots par minute.`;
+}
+
+function pitchChrono(){
+  if(ptick){clearInterval(ptick);ptick=null;$('pitch-timer').hidden=true;$('pitch-go').textContent='Chrono 60 s';return}
+  let left=60;$('pitch-timer').hidden=false;$('pitch-timer').textContent=fmt(left);$('pitch-go').textContent='Arrêter';
+  ptick=setInterval(()=>{left--;$('pitch-timer').textContent=left>0?fmt(left):'Une minute écoulée';if(left<=0){clearInterval(ptick);ptick=null;$('pitch-go').textContent='Chrono 60 s'}},1000);
+}
+
+function renderStars(){
+  $('stars').innerHTML=STARS.map(s=>`<div class="card"><h3>${s.t}</h3><p class="small">Pour : ${s.use}</p><p><b>S</b> ${s.s}</p><p><b>T</b> ${s.ta}</p><p><b>A</b> ${s.a}</p><p><b>R</b> ${s.r}</p><label for="st-${s.k}">Vos détails et chiffres</label><textarea id="st-${s.k}" data-k="${s.k}"></textarea></div>`).join('');
+  STARS.forEach(s=>{$('st-'+s.k).value=S.st[s.k]||''});
+}
+
+function askCount(){const n=Object.values(S.ask).filter(Boolean).length;$('ask-count').textContent=n?`${n} question${n>1?'s':''} cochée${n>1?'s':''}`:'Aucune question cochée'}
+
+function renderAsks(){
+  $('asks').innerHTML=ASKS.map((g,gi)=>`<div class="card"><h3>${g.g}</h3>${g.i.map((t,ii)=>`<label for="ask-${gi}-${ii}"><input type="checkbox" id="ask-${gi}-${ii}" data-k="${gi}-${ii}" ${S.ask[gi+'-'+ii]?'checked':''}><span>${t}</span></label>`).join('')}</div>`).join('');
+  askCount();
+}
+
+function start(d){
+  if(d&&d.r)Object.assign(S,d);
+  renderFit();renderCats();filter();show();progress();
+  $('pitch-text').value=S.p??PITCH;pitchStats();
+  $('mail-text').value=S.mail??MAIL;
+  renderStars();renderAsks();
+
+  $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;idx=0;renderCats();filter();show()});
+  $('q-search').addEventListener('input',e=>{term=e.target.value.trim().toLowerCase();idx=0;filter();show()});
+  $('only-rev').addEventListener('click',e=>{onlyRev=!onlyRev;e.currentTarget.classList.toggle('on',onlyRev);e.currentTarget.setAttribute('aria-pressed',onlyRev);idx=0;filter();show()});
+  $('reveal').addEventListener('click',()=>{stopTimer();$('c-a').hidden=false;$('reveal').hidden=true});
+  $('chrono').addEventListener('click',chrono);
+  $('rand').addEventListener('click',()=>{if(list.length<2)return;let n;do{n=Math.floor(Math.random()*list.length)}while(n===idx);idx=n;show()});
+  $('prev').addEventListener('click',()=>go(-1));
+  $('next').addEventListener('click',()=>go(1));
+  $('rate-ok').addEventListener('click',()=>rate('ok'));
+  $('rate-rev').addEventListener('click',()=>rate('rev'));
+  $('c-note').addEventListener('input',e=>{const q=list[idx];if(!q)return;S.n[q.id]=e.target.value;save()});
+  $('idx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;idx=+b.dataset.i;show();$('card').scrollIntoView({block:'start'})});
+  document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+  $('pitch-text').addEventListener('input',e=>{S.p=e.target.value;save();pitchStats()});
+  $('pitch-go').addEventListener('click',pitchChrono);
+  $('pitch-reset').addEventListener('click',()=>{S.p=null;save();$('pitch-text').value=PITCH;pitchStats()});
+
+  $('stars').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S.st[k]=e.target.value;save()});
+
+  $('asks').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;S.ask[k]=e.target.checked;save();askCount()});
+  $('ask-copy').addEventListener('click',()=>{
+    const txt=ASKS.map((g,gi)=>{const sel=g.i.filter((t,ii)=>S.ask[gi+'-'+ii]);return sel.length?g.g+'\n'+sel.map(t=>'- '+t).join('\n'):''}).filter(Boolean).join('\n\n');
+    if(!txt){$('ask-count').textContent='Cochez au moins une question.';return}
+    copyText(txt,$('ask-out'),$('ask-count'));
+  });
+
+  $('mail-text').addEventListener('input',e=>{S.mail=e.target.value;save()});
+  $('mail-copy').addEventListener('click',()=>copyText($('mail-text').value,$('mail-text'),$('mail-st')));
+  $('mail-reset').addEventListener('click',()=>{S.mail=null;save();$('mail-text').value=MAIL;$('mail-st').textContent=''});
+}
+
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

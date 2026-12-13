@@ -37,6 +37,8 @@ Chaque dossier est une version du CV adaptée à un rôle précis :
 | `resume-fullstack-freelance/` | Freelance Fullstack Developer (Java/Spring Boot + React, remote) | EN + FR |
 | `resume-senior-android-engineer/` | Senior Android Applications Engineer (Kotlin, Compose, Koin/Ktor) | EN + FR |
 | `resume-android-base/` | **Base for any Android job** (copy + tailor, see its README) | EN + FR |
+| `resume-skiils-lead-android-java/` | Lead Android & Java Developer (skiils, retail checkout mission) | EN + FR |
+| `resume-alseraj-core-banking/` | Software Engineer, Core Banking & Applications (Al-Seraj Islamic Bank) | EN + FR |
 
 `resume-lead-android/` met en avant le leadership d'équipe (recrutement, mentorat,
 ownership du cycle de release, pilotage de la prod) tout en conservant la profondeur
